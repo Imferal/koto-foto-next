@@ -1,0 +1,21 @@
+.cardPhotoContainer {
+    position: relative;
+    width: 233px;
+    flex-shrink: 0;
+    flex-grow: 0;
+    background-color: #fff;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    padding: 1rem 1rem 2rem;
+}
+
+.cardPhotoContainer > a > img {
+    max-width: stretch;
+}
+
+.cardPhotoContainer > button.active {
+    color: red;
+}
+
+.cardImage img {
+    object-fit: contain;
+}

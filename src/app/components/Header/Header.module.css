@@ -1,0 +1,22 @@
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 5px 1rem;
+}
+
+.header > a:after {
+    content: "|";
+    display: inline-block;
+    text-align: center;
+    width: 1em;
+}
+
+.header > a:last-child:after {
+    content: "";
+    width: 0;
+}
+
+.header > a:hover {
+    text-decoration: underline;
+}
