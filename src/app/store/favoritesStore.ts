@@ -1,35 +1,30 @@
 import { create } from 'zustand';
 import { Cat } from '@/types/Cats';
-import { getFavoriteCats, saveFavoriteCats } from '@/app/storage/favoritesStorage';
+import { persist } from 'zustand/middleware';
 
 interface FavoritesStore {
   favoriteCats: Cat[];
-  isFavorite: (id: string) => boolean;
   toggleFavoriteCats: (cat: Cat) => void;
 }
 
-export const useFavoritesStore = create<FavoritesStore>(
-  (
-    set,
-    get,
-  ) => ({
-  favoriteCats: getFavoriteCats(),
+export const useFavoritesStore = create<FavoritesStore>()(
+  persist(
+    (set) => ({
+      favoriteCats: [],
 
-  isFavorite: (id: string): boolean => {
-    return get().favoriteCats.some(cat => cat.id === id);
-  },
+      toggleFavoriteCats: (cat: Cat): void => {
+        set(state => {
+          const nextState: Cat[] = state.favoriteCats.some(element => element.id === cat.id)
+            ? state.favoriteCats.filter(element => element.id !== cat.id)
+            : [...state.favoriteCats, cat];
 
-  toggleFavoriteCats: (cat: Cat): void => {
-    set(state => {
-      const nextState: Cat[] = state.favoriteCats.some(element => element.id === cat.id)
-        ? state.favoriteCats.filter(element => element.id !== cat.id)
-        : [...state.favoriteCats, cat];
-
-      saveFavoriteCats(nextState);
-
-      return {
-        favoriteCats: nextState,
-      };
-    });
-  },
-}));
+          return {
+            favoriteCats: nextState,
+          };
+        });
+      },
+    }),
+    {
+      name: 'favorites',
+    }),
+);

@@ -11,3 +11,15 @@ export async function getCats(): Promise<Cat[]> {
 
   return await response.json();
 }
+
+export async function getCatById(id: string): Promise<Cat> {
+  const response = await fetch(
+    `https://api.thecatapi.com/v1/images/${id}`
+  );
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch cat');
+  }
+
+  return response.json();
+}

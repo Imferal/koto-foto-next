@@ -10,9 +10,7 @@ export default function useFavoriteButton(cat: Cat) {
     state => state.toggleFavoriteCats
   );
 
-  const isFavorite = favoriteCats.some(
-    favoriteCat => favoriteCat.id === cat.id
-  );
+  const isFavorite = favoriteCats.some(el => el.id === cat.id);
 
   return {
     isFavorite,
