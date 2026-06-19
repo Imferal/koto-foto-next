@@ -1,8 +1,13 @@
 import { Cat } from '@/types/Cats';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { getCats } from '@/api/catsApi';
 
-export const useGallery = (initialCats: Cat[]) => {
+interface UseGalleryProps {
+  initialCats: Cat[];
+  initialCatsLimit: number;
+}
+
+export const useGallery = ({ initialCats, initialCatsLimit }: UseGalleryProps) => {
   const [cats, setCats] = useState<Cat[]>(initialCats);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -12,7 +17,7 @@ export const useGallery = (initialCats: Cat[]) => {
       setLoading(true);
       setError(null);
 
-      const newCats = await getCats();
+      const newCats = await getCats(initialCatsLimit);
 
       setCats(prev => [
         ...prev,

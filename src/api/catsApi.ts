@@ -1,8 +1,8 @@
 import { Cat } from '@/types/Cats';
 
-export async function getCats(): Promise<Cat[]> {
+export async function getCats(limit: number): Promise<Cat[]> {
   const response = await fetch(
-    'https://api.thecatapi.com/v1/images/search?limit=10'
+    `https://api.thecatapi.com/v1/images/search?limit=${limit}`
   );
 
   if (!response.ok) {

@@ -7,8 +7,18 @@ export const metadata: Metadata = {
   description: 'Самые красивые котики',
 };
 
-export default async function GalleryPage() {
-  const cats = await getCats();
+interface GalleryPageProps {
+  searchParams: Promise<{ limit?: string }>
+}
 
-  return <Gallery initialCats={cats} />;
+export default async function GalleryPage({ searchParams }: GalleryPageProps) {
+  const { limit } = await searchParams;
+
+  const catsLimit = Number(limit) || 10;
+  const cats = await getCats(catsLimit);
+
+  return <Gallery
+    initialCats={cats}
+    initialCatsLimit={catsLimit}
+  />;
 }
